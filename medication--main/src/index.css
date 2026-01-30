@@ -1,21 +1,33 @@
 :root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Outfit', 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 500;
+  /* Slightly bolder for readability */
 
-  color-scheme: dark;
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: rgba(30, 41, 59, 0.7);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --accent-color: #3b82f6;
-  --accent-hover: #2563eb;
-  --success-color: #22c55e;
-  --danger-color: #ef4444;
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.16);
-  --modal-overlay: rgba(0, 0, 0, 0.75);
+  color-scheme: light;
+  /* Switched to Light */
+
+  /* Clinical White & Green Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f0fdf4;
+  /* Very light mint */
+  --bg-card: #ffffff;
+
+  --text-primary: #1e293b;
+  /* Dark Slate for contrast */
+  --text-secondary: #475569;
+
+  /* High Contrast Green Accents */
+  --accent-color: #16a34a;
+  /* Strong Green */
+  --accent-hover: #15803d;
+  --glass-border: #16a34a;
+  /* Solid Green Border */
+
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -32,18 +44,22 @@ body {
   flex-direction: column;
   min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  /* Clean White Background */
+  background: var(--bg-primary);
 }
 
 #root {
   width: 100%;
-  max-width: 600px; /* Mobile focused/tablet */
+  max-width: 600px;
   margin: 0 auto;
   padding: 2rem;
   box-sizing: border-box;
+  animation: fadeIn 0.8s ease-out;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   margin: 0;
   color: var(--text-primary);
 }
@@ -55,14 +71,19 @@ button {
   transition: all 0.2s ease;
 }
 
-/* Utilities */
+/* --- Clinical Utilities --- */
+
 .glass-panel {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
+  /* Removed blur, added solid clean border */
+  border: 2px solid var(--accent-color);
   border-radius: 16px;
   box-shadow: var(--card-shadow);
+}
+
+/* Override Glass behavior for specific inputs to be softer */
+.glass-panel select {
+  background: white;
 }
 
 .btn-primary {
@@ -70,44 +91,99 @@ button {
   color: white;
   padding: 12px 24px;
   border-radius: 12px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
-.btn-large {
-  padding: 16px 32px;
-  font-size: 1.25rem;
+.btn-primary:disabled {
+  background-color: #cbd5e1;
+  /* Gray out */
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .input-field {
-  background: var(--bg-secondary);
-  border: 1px solid var(--glass-border);
-  color: white;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 1rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: var(--text-primary);
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1.1rem;
   width: 100%;
   box-sizing: border-box;
+  transition: all 0.3s ease;
 }
 
 .input-field:focus {
-  outline: 2px solid var(--accent-color);
-  border-color: transparent;
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
+/* Jumping Logo Animation */
+.jumping-logo {
+  animation: jump 2s infinite ease-in-out;
+}
+
+@keyframes jump {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Specifics for White Theme */
+.medication-card {
+  background: white;
+}
+
+.medication-card.taken {
+  background: #f0fdf4;
+  /* Light green bg when taken */
+  border-color: #bbf7d0;
+  opacity: 0.9;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
