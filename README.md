@@ -31,4 +31,4 @@ MedRemind is an accessibility-focused web application designed for elderly users
 - **Deployment:** Vercel
 
 
-"To access the code use Medremainder"
+**To access the code use medication--main**
