@@ -29,3 +29,6 @@ MedRemind is an accessibility-focused web application designed for elderly users
 - **Voice:** Web Speech API
 - **Styling:** CSS3
 - **Deployment:** Vercel
+
+
+"To access the code use Medremainder"
